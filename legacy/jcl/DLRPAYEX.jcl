@@ -1,0 +1,21 @@
+//DLRPAYEX JOB (INCENT),'PAYMENT EXTRACT',CLASS=A,MSGCLASS=X,
+//             NOTIFY=&SYSUID
+//*********************************************************************
+//* AD-HOC DEALER PAYMENT FILE EXTRACT. RUN ON DEMAND WHEN FINANCE   *
+//* NEEDS AN OFF-CYCLE PAYMENT FILE (E.G. REGIONAL TRUE-UP).         *
+//*********************************************************************
+//STEP010  EXEC PGM=IKJEFT01,DYNAMNBR=20
+//STEPLIB  DD  DSN=OEMINC.LOADLIB,DISP=SHR
+//SYSTSPRT DD  SYSOUT=*
+//SYSPRINT DD  SYSOUT=*
+//PAYOUT   DD  DSN=OEMINC.DEALER.PAYMENT.ADHOC(+1),
+//             DISP=(NEW,CATLG,DELETE),
+//             SPACE=(CYL,(20,10),RLSE),
+//             DCB=(RECFM=FB,LRECL=120,BLKSIZE=12000)
+//SYSTSIN  DD  *
+  DSN SYSTEM(DB2P)
+  RUN  PROGRAM(DLRPAYF0) PLAN(DLRPAYF0) -
+       LIB('OEMINC.LOADLIB')
+  END
+/*
+//

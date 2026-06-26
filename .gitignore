@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated comprehension report data (Devin populates these live)
+report/data/report.js
+report/data/report.json
+
+# Validation harness outputs
+validation/parity_report.json
+validation/modernized/*.py
+!validation/modernized/.gitkeep
+
+# Compiled COBOL / build artifacts
+*.so
+*.o
+*.lst
+incdrv

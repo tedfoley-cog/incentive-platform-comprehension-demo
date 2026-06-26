@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incentive Platform Comprehension — Demo Flow</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f5f7fa; color: #1e293b;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    }
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff; text-align: center; padding: 2rem 1rem 1.75rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    header h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.02em; }
+    header p { margin-top: .5rem; font-size: .95rem; color: #94a3b8; }
+    main { flex: 1; width: 100%; max-width: 1200px; padding: 2rem 1rem; display: flex; justify-content: center; }
+    #flowchart { width: 100%; overflow-x: auto; }
+    .mermaid svg { margin: 0 auto; display: block; }
+    .legend { width: 100%; max-width: 1200px; padding: 0 1rem 2.5rem; }
+    .legend-inner {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.25rem 1.75rem; display: flex; flex-wrap: wrap; gap: 1.25rem;
+      align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .legend-title { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-right: .5rem; }
+    .legend-item { display: flex; align-items: center; gap: .45rem; font-size: .85rem; color: #334155; }
+    .legend-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    footer { width: 100%; text-align: center; padding: 1rem; font-size: .8rem; color: #94a3b8; border-top: 1px solid #e2e8f0; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Incentive Platform Comprehension &mdash; Demo Flow</h1>
+    <p>From a poorly-documented legacy estate to business-readable artifacts and proven behavioral equivalence</p>
+  </header>
+
+  <main>
+    <div id="flowchart">
+      <pre class="mermaid">
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#dbeafe',
+    'primaryTextColor': '#1e293b',
+    'primaryBorderColor': '#3b82f6',
+    'lineColor': '#64748b',
+    'fontSize': '15px'
+  },
+  'flowchart': { 'useMaxWidth': false, 'htmlLabels': false, 'padding': 18, 'nodeSpacing': 35, 'rankSpacing': 45 }
+}}%%
+flowchart TD
+  ESTATE[Legacy Incentive Platform]
+  PROMPT[Prompt Devin]
+
+  subgraph COMPREHEND [Comprehension]
+    direction TB
+    PARSE[Parse COBOL JCL DB2]
+    FLOW[Cross-System Process Flow]
+    DEPS[Dependency Map]
+    LINEAGE[Data Lineage]
+    SCALE[Scale Metrics]
+    REPORT[Generate Report]
+  end
+
+  OPEN[Open Report in Browser]
+
+  subgraph VALIDATE [Equivalence Validation]
+    direction TB
+    BASELINE[Characterize Legacy Behavior]
+    MODERNIZE[Devin Modernizes Module]
+    PARITY[Run Parity Harness]
+    EQUIV[Equivalence Report]
+  end
+
+  OEM[Run in OEM Environment]
+
+  ESTATE --> PROMPT
+  PROMPT --> PARSE
+  PARSE --> FLOW
+  PARSE --> DEPS
+  PARSE --> LINEAGE
+  PARSE --> SCALE
+  FLOW --> REPORT
+  DEPS --> REPORT
+  LINEAGE --> REPORT
+  SCALE --> REPORT
+  REPORT --> OPEN
+  OPEN --> BASELINE
+  BASELINE --> MODERNIZE
+  MODERNIZE --> PARITY
+  PARITY --> EQUIV
+  EQUIV -.-> OEM
+
+  classDef estate fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1e293b
+  classDef devin fill:#e0e7ff,stroke:#6366f1,stroke-width:2px,color:#312e81
+  classDef comp fill:#dbeafe,stroke:#3b82f6,stroke-width:1.5px,color:#1e3a8a
+  classDef headline fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#78350f
+  classDef output fill:#d1fae5,stroke:#10b981,stroke-width:2px,color:#064e3b
+  classDef oem fill:#fee2e2,stroke:#ef4444,stroke-width:2px,color:#7f1d1d
+
+  class ESTATE estate
+  class PROMPT,MODERNIZE devin
+  class PARSE,DEPS,LINEAGE,SCALE,REPORT,BASELINE,PARITY comp
+  class FLOW headline
+  class OPEN,EQUIV output
+  class OEM oem
+      </pre>
+    </div>
+  </main>
+
+  <section class="legend">
+    <div class="legend-inner">
+      <span class="legend-title">Legend</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#e2e8f0;border:2px solid #475569;"></span> Legacy estate</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#e0e7ff;border:2px solid #6366f1;"></span> Devin action</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#dbeafe;border:2px solid #3b82f6;"></span> Comprehension step</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fef3c7;border:2px solid #f59e0b;"></span> Headline artifact</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#d1fae5;border:2px solid #10b981;"></span> Output shown</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fee2e2;border:2px solid #ef4444;"></span> In-environment proof</span>
+    </div>
+  </section>
+
+  <footer>
+    Incentive Platform Comprehension Demo &middot; COBOL / CICS / DB2 / JCL &middot; GnuCOBOL equivalence harness
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      flowchart: { htmlLabels: false, curve: 'basis', useMaxWidth: false }
+    });
+  </script>
+</body>
+</html>
